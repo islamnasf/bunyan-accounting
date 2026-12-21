@@ -398,7 +398,7 @@ html[dir="rtl"] select.input { background-position: 16px 17px, 21px 17px; }
 .inline-form { display: inline; }
 .link { color: var(--gold-2); font-weight: 700; }
 .link:hover { text-decoration: underline; }
-.mono { font-variant-numeric: tabular-nums; }
+.mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
 .nowrap { white-space: nowrap; }

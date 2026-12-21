@@ -63,9 +63,9 @@
                 @forelse($invoices as $invoice)
                     <tr>
                         <td><a class="link mono" href="{{ route($routePrefix.'.show', $invoice) }}">{{ $invoice->number }}</a></td>
-                        <td>
+                        <td style="min-width:190px">
                             <div style="font-weight:600">{{ $invoice->partner?->name }}</div>
-                            <div class="muted small">{{ $invoice->partner?->tax_number }}</div>
+                            <div class="muted small nowrap">{{ $invoice->partner?->phone }}</div>
                         </td>
                         <td class="muted nowrap">{{ ddate($invoice->date) }}</td>
                         <td class="muted nowrap">{{ $invoice->branch?->name() }}</td>
