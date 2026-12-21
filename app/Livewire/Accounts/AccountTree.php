@@ -64,6 +64,8 @@ class AccountTree extends Component
         };
         $build(null, 0);
 
-        return view('livewire.accounts.account-tree', ['tree' => $tree]);
+        $parents = $accounts->pluck('parent_id')->filter()->unique()->all();
+
+        return view('livewire.accounts.account-tree', ['tree' => $tree, 'parents' => $parents]);
     }
 }

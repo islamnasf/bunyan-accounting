@@ -50,7 +50,9 @@
                         </td>
                         <td class="muted">{{ $account->typeLabel() }}</td>
                         <td class="muted">{{ $account->nature === 'debit' ? ($ar ? 'مدين' : 'Debit') : ($ar ? 'دائن' : 'Credit') }}</td>
-                        <td class="num {{ $account->is_group ? 'strong' : '' }}">{{ $account->is_group ? '' : money(abs($node['balance'])) }}</td>
+                        <td class="num {{ $account->is_group ? 'strong' : '' }}">
+                            {{ ($account->is_group || in_array($account->id, $parents, true)) ? '' : money(abs($node['balance'])) }}
+                        </td>
                     </tr>
                 @endforeach
                 </tbody>
