@@ -55,8 +55,7 @@ class Dashboard extends Component
 
         $aging = ['d0_30' => 0.0, 'd31_60' => 0.0, 'd61_90' => 0.0, 'd90' => 0.0];
         foreach ($openSales as $invoice) {
-            $days = $invoice->due_date ? (int) $invoice->due_date->diffInDays($today, false) : 0;
-            $late = -$days;
+            $late = $invoice->due_date ? (int) $invoice->due_date->diffInDays($today, false) : 0;
             if ($late <= 0) {
                 $aging['d0_30'] += (float) $invoice->due();
             } elseif ($late <= 30) {

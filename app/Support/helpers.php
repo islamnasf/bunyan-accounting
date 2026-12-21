@@ -12,7 +12,7 @@ if (! function_exists('money')) {
             return $formatted;
         }
 
-        return app()->getLocale() === 'ar' ? $formatted.' ج.م' : 'EGP '.$formatted;
+        return app()->getLocale() === 'ar' ? $formatted."\u{00A0}ج.م" : 'EGP'."\u{00A0}".$formatted;
     }
 }
 

@@ -14,10 +14,10 @@
     <div class="grid grid-4">
         <div class="card kpi">
             <div class="kpi-top">
-                <span class="kpi-label">{{ $ar ? 'إيراد الشهر' : 'Revenue this month' }}</span>
+                <span class="kpi-label">{{ $ar ? 'إيراد الشهر (ج.م)' : 'Revenue this month (EGP)' }}</span>
                 <span class="chip"><x-icon name="dollar" :size="18" /></span>
             </div>
-            <div class="kpi-value">{{ money($pl['total_revenue']) }}</div>
+            <div class="kpi-value">{{ money($pl['total_revenue'], false) }}</div>
             <div class="kpi-foot">
                 @if(!is_null($monthDelta))
                     <span class="delta {{ $monthDelta >= 0 ? 'up' : 'down' }}">{{ $monthDelta >= 0 ? '+' : '' }}{{ $monthDelta }}%</span>
@@ -28,28 +28,28 @@
 
         <div class="card kpi teal">
             <div class="kpi-top">
-                <span class="kpi-label">{{ $ar ? 'صافي الربح (الشهر)' : 'Net profit (month)' }}</span>
+                <span class="kpi-label">{{ $ar ? 'صافي الربح — الشهر (ج.م)' : 'Net profit (EGP)' }}</span>
                 <span class="chip"><x-icon name="chart" :size="18" /></span>
             </div>
-            <div class="kpi-value" style="color: {{ $pl['net'] >= 0 ? 'var(--green)' : 'var(--red)' }}">{{ money($pl['net']) }}</div>
+            <div class="kpi-value" style="color: {{ $pl['net'] >= 0 ? 'var(--green)' : 'var(--red)' }}">{{ money($pl['net'], false) }}</div>
             <div class="kpi-foot">{{ $ar ? 'إيرادات ' : 'Revenue ' }}{{ money($pl['total_revenue']) }} · {{ $ar ? 'مصروفات ' : 'Expenses ' }}{{ money($pl['total_expense']) }}</div>
         </div>
 
         <div class="card kpi blue">
             <div class="kpi-top">
-                <span class="kpi-label">{{ $ar ? 'مستحقات العملاء' : 'Receivables' }}</span>
+                <span class="kpi-label">{{ $ar ? 'مستحقات العملاء (ج.م)' : 'Receivables (EGP)' }}</span>
                 <span class="chip"><x-icon name="users" :size="18" /></span>
             </div>
-            <div class="kpi-value">{{ money($receivables) }}</div>
+            <div class="kpi-value">{{ money($receivables, false) }}</div>
             <div class="kpi-foot">{{ $receivableCount }} {{ $ar ? 'فاتورة مفتوحة' : 'open invoices' }}</div>
         </div>
 
         <div class="card kpi red">
             <div class="kpi-top">
-                <span class="kpi-label">{{ $ar ? 'متأخرات' : 'Overdue' }}</span>
+                <span class="kpi-label">{{ $ar ? 'متأخرات (ج.م)' : 'Overdue (EGP)' }}</span>
                 <span class="chip"><x-icon name="warn" :size="18" /></span>
             </div>
-            <div class="kpi-value" style="color:var(--red)">{{ money($overdueTotal) }}</div>
+            <div class="kpi-value" style="color:var(--red)">{{ money($overdueTotal, false) }}</div>
             <div class="kpi-foot">{{ $overdueCount }} {{ $ar ? 'فاتورة تجاوزت تاريخ الاستحقاق' : 'invoices past due' }}</div>
         </div>
     </div>
