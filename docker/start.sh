@@ -9,6 +9,7 @@ if [ -z "$APP_URL" ] && [ -n "$RENDER_EXTERNAL_HOSTNAME" ]; then
     export APP_URL="https://$RENDER_EXTERNAL_HOSTNAME"
 fi
 
+mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache
 php artisan config:clear >/dev/null 2>&1 || true
 
 php artisan migrate --force
