@@ -1,38 +1,104 @@
-# Bunyan Accounting — بنيان للحسابات
+# بنيان للحسابات | Bunyan Accounting
 
-A bilingual (Arabic/English) accounting and finance system for small and mid-size companies, built with Laravel 12 + Livewire 3.
+نظام محاسبة وإدارة مالية كامل، عربي وإنجليزي، بيشتغل من المتصفح على اللابتوب والموبايل.
+A full bilingual (Arabic / English) accounting and finance system for the browser, on desktop and mobile.
 
-## What it does
+- **ديمو مباشر بدون تسجيل / Live demo, no signup:** https://bunyan-accounting.onrender.com/demo/admin
+- **فيديو ٧١ ثانية / 71-second video:** https://drive.google.com/file/d/1oFxcnq5QlhA9XcRDunLtN9sNI_W1cRSm/view
+- **بيانات الدخول للتجربة / Demo users:** `admin@bunyan.demo` · `accountant@bunyan.demo` · `viewer@bunyan.demo` — password `Demo@2026` (كلمة السر علنية عن قصد، الديمو مفتوح للكل / public on purpose, the demo is open to everyone)
 
-- Sales and purchase invoices with lines, discounts, 14% VAT and statuses (draft, sent, partially paid, paid, overdue)
-- Automatic double-entry posting: every invoice, receipt and payment voucher creates a balanced journal entry
-- Chart of accounts ready for the Egyptian chart of accounts, with cash and bank sub-accounts
-- Customers and suppliers with statements and balances
-- Items and simple inventory with stock valuation and reorder alerts
-- Cash boxes and bank accounts with receipt and payment vouchers
-- Manual journal entries with a live balance check
-- Reports: trial balance, profit and loss, balance sheet, VAT report, customer statement
-- Roles (admin, accountant, viewer) enforced server-side, plus multiple branches
-- Arabic-first UI with an English switch, dark and light themes
+![Dashboard](docs/screenshots/dashboard.png)
 
-## Demo
+## المميزات | Features
 
-- Landing page: the site root
-- Live demo: `/demo/admin` (one click, no signup) or `/login`
-- Accounts: `admin@bunyan.demo`, `accountant@bunyan.demo`, `viewer@bunyan.demo` — password `Demo@2026`
-- The demo ships with a seeded contracting and trading company (Al-Ahram Contracting & Supplies) covering five months of invoices, purchases, payroll and expenses.
+- **فواتير بيع وشراء** بالبنود والخصم والضريبة (١٤٪ قابلة للتعديل لكل شركة) وحالات واضحة: مسودة، مرسلة، مدفوعة جزئيًا، متأخرة.
+- **ترحيل تلقائي مزدوج:** كل فاتورة أو سند بينزل قيوده في دفتر اليومية لوحده.
+- **خزائن وبنوك** مع سندات قبض وصرف وأرصدة لحظية.
+- **عملاء وموردون** بكشوف حساب، و**أصناف ومخزون** بسيط.
+- **دليل حسابات جاهز** على شكل شجرة، مع **ميزان مراجعة، أرباح وخسائر، ميزانية عمومية، وتقرير ضريبة القيمة المضافة**.
+- **صلاحيات** لكل موظف: مدير، محاسب، مشاهد. و**فروع متعددة**.
+- **لوحة تحكم** بأرقام حقيقية من الدفاتر: الإيرادات، المصروفات، المستحقات، المتأخرات، أعمار الديون، أكبر العملاء، حركة الخزائن.
+- **عربي وإنجليزي** بضغطة، مع وضع ليلي، وتصميم يشتغل على الموبايل.
 
-## Run locally
+- Sales and purchase invoices with line items, discounts and per-company VAT, with clear statuses: draft, sent, partially paid, overdue.
+- Automatic double-entry: every invoice and voucher posts its own journal entries.
+- Cash boxes and banks with receipt and payment vouchers.
+- Customers and suppliers with statements, plus items and simple inventory.
+- A ready chart of accounts tree, trial balance, profit and loss, balance sheet and VAT report.
+- Per-user roles (admin, accountant, viewer) and multiple branches.
+- A dashboard built on real ledger numbers: revenue, expenses, receivables, overdue, aging, top customers, cash movement.
+- Arabic and English with one click, dark mode, and a layout that works on mobile.
+
+## التقنيات | Tech stack
+
+| | |
+|---|---|
+| Framework | Laravel 12 |
+| UI | Livewire 3 (full-page components, no SPA) |
+| Language | PHP 8.4 |
+| Styling | Tailwind CSS 4 |
+| Build | Vite 7 |
+| Database | SQLite (portable; swap the driver for MySQL/Postgres) |
+| Deploy | Docker on Render |
+
+## التشغيل محليًا | Run locally
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite
-php artisan migrate --seed
+php artisan migrate:fresh --seed
+npm install && npm run build
 php artisan serve
 ```
 
-## Deploy
+افتح `http://127.0.0.1:8000` وادخل بـ `admin@bunyan.demo` / `Demo@2026`.
+Open `http://127.0.0.1:8000` and sign in with `admin@bunyan.demo` / `Demo@2026`.
 
-The included `Dockerfile` builds the app on PHP 8.4, migrates and seeds SQLite on boot, and serves it on `$PORT`.
+الديمو بيجي مع بيانات شركة مقاولات واقعية: عملاء، موردون، فواتير، مشتريات، خزائن، وقيود — كلها متسقة مع بعضها.
+The seed data is a realistic contracting company: customers, suppliers, invoices, purchases, cash boxes and journal entries that all tie together.
+
+## الشاشات | Screens
+
+| الفواتير | إنشاء فاتورة |
+|---|---|
+| ![Invoices](docs/screenshots/invoices.png) | ![New invoice](docs/screenshots/invoice-create.png) |
+
+| العملاء والموردون | الخزائن والبنوك |
+|---|---|
+| ![Partners](docs/screenshots/partners.png) | ![Cash](docs/screenshots/cash.png) |
+
+| القيود اليومية | ميزان المراجعة |
+|---|---|
+| ![Journal](docs/screenshots/journal.png) | ![Trial balance](docs/screenshots/trial-balance.png) |
+
+| المستخدمين والصلاحيات | الموبايل |
+|---|---|
+| ![Users](docs/screenshots/users.png) | ![Mobile](docs/screenshots/mobile-dashboard.png) |
+
+باقي الشاشات (فواتير الموبايل، الخزائن، القيود) في مجلد `docs/screenshots`.
+
+## بنية المشروع | Project structure
+
+```
+app/Livewire/          شاشات Livewire: الفواتير، المشتريات، الخزائن، القيود، التقارير، الصلاحيات
+app/Models/            Company, Branch, Partner, Item, Invoice, InvoiceLine, Voucher, JournalEntry, Account ...
+app/Services/          الترحيل المحاسبي وقواعد الترقيم والتقارير
+database/seeders/      بيانات الديمو (شركة مقاولات)
+resources/views/       القوالب: التصميم، صفحة العرض، الشاشات
+routes/web.php         المسارات
+```
+
+## ملاحظات | Notes
+
+- الديمو على خطة استضافة مجانية، فأول فتح بعد فترة سكون ممكن ياخد حوالي ٥٠ ثانية لحد ما يفتح.
+- البيانات في الديمو مش محمية عن قصد: أي حد يقدر يدخل ويجرّب ويعدّل. متحطش فيها بيانات حقيقية.
+- الكود منشور للعرض والتقييم فقط. الحقوق محفوظة، شوف [LICENSE](LICENSE).
+- The demo runs on free hosting, so the first visit after it has been idle can take about 50 seconds to wake up.
+- Demo data is intentionally open: anyone can sign in and change things. Never put real data in it.
+- Published for viewing and evaluation only. All rights reserved, see [LICENSE](LICENSE).
+
+---
+
+«بنيان سوفتوير | Bunyan Software» — https://wa.me/201225933893
