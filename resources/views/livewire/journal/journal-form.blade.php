@@ -29,7 +29,7 @@
             <button class="btn btn-sm" wire:click="addLine"><x-icon name="plus" :size="14" /> {{ $ar ? 'سطر' : 'Line' }}</button>
         </div>
         <div class="table-wrap">
-            <table class="data">
+            <table class="data lines-table">
                 <thead><tr>
                     <th style="min-width:260px">{{ $ar ? 'الحساب' : 'Account' }}</th>
                     <th>{{ $ar ? 'بيان السطر' : 'Line note' }}</th>

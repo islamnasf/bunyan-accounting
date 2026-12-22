@@ -406,3 +406,92 @@ html[dir="rtl"] select.input { background-position: 16px 17px, 21px 17px; }
 .text-end { text-align: end; }
 .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 14px; } .mt-4 { margin-top: 20px; }
 .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 14px; }
+
+/* ---------- mobile ---------- */
+.nav-toggle { display: none; }
+.nav-overlay { display: none; }
+
+@media (max-width: 960px) {
+  .shell { display: block; }
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; inset-inline-start: 0;
+    width: 278px; height: 100dvh; z-index: 120;
+    transform: translateX(-105%);
+    transition: transform .22s ease;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,.7);
+  }
+  html[dir="rtl"] .sidebar { transform: translateX(105%); }
+  .sidebar.open, html[dir="rtl"] .sidebar.open { transform: translateX(0); }
+  .nav-overlay {
+    display: block; position: fixed; inset: 0; background: rgba(4,8,18,.6);
+    backdrop-filter: blur(2px); z-index: 110; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .nav-overlay.show { opacity: 1; pointer-events: auto; }
+  .nav-toggle {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text); cursor: pointer; flex: 0 0 40px;
+  }
+  .topbar { height: 58px; padding: 0 12px; gap: 8px; }
+  .topbar .pill { font-size: 11.5px; padding: 6px 9px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .content { padding: 14px 12px 40px; }
+  .page-head { gap: 10px; margin-bottom: 14px; }
+  .page-head h1 { font-size: 19px; }
+  .page-head .sub { font-size: 11.8px; }
+  .head-actions { width: 100%; }
+  .head-actions .btn { flex: 1 1 auto; justify-content: center; min-height: 42px; }
+  .grid-4, .grid-3, .grid-2, .grid-2-1 { grid-template-columns: 1fr; }
+  .kpi { padding: 14px; }
+  .kpi-value { font-size: 22px; }
+  .card-head { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+  .card-body { padding: 14px; }
+  .search, .search .input { max-width: none; width: 100%; min-width: 0; }
+  .card-head select.input, .card-head input.input { max-width: none !important; width: 100%; }
+  .tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; max-width: 100%; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; }
+  table.data { font-size: 12.6px; }
+  table.data th { padding: 9px 10px; font-size: 10.5px; }
+  table.data td { padding: 10px; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 34px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .pagination { padding: 12px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .span-2, .form-grid .span-3 { grid-column: span 1; }
+  .bar-chart { height: 150px; gap: 8px; }
+  .list-row { padding: 10px 12px; }
+  .auth-card { padding: 20px; }
+  .landing-nav { padding: 14px 16px; }
+  .landing-hero { padding: 20px 16px 10px; }
+  .hero-title { font-size: 28px; }
+  .hero-sub { font-size: 14.5px; }
+  .features { padding: 18px 16px 40px; }
+  .cta-band { padding: 18px 16px; }
+  .landing-footer { padding: 16px; }
+}
+
+/* keep grid/flex children from expanding past the viewport */
+.grid > *, .stack > *, .main, .content { min-width: 0; }
+.card { min-width: 0; max-width: 100%; }
+.table-wrap { max-width: 100%; }
+.between { min-width: 0; }
+.kpi-value { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  table.lines-table thead { display: none; }
+  table.lines-table, table.lines-table tbody, table.lines-table tfoot { display: block; width: 100%; }
+  table.lines-table tr {
+    display: block; border: 1px solid var(--border); border-radius: 14px;
+    padding: 8px 10px; margin: 0 10px 10px; background: var(--panel-2);
+  }
+  table.lines-table td {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border: 0; padding: 6px 0; width: 100%;
+  }
+  table.lines-table td[data-label]::before {
+    content: attr(data-label); font-size: 11.5px; color: var(--muted); font-weight: 700; flex: 0 0 auto;
+  }
+  table.lines-table td .input { max-width: 62%; }
+  table.lines-table tfoot tr { background: transparent; border-style: dashed; }
+}

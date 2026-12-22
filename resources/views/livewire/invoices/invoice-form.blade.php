@@ -68,7 +68,7 @@
             <button class="btn btn-sm" wire:click="addLine"><x-icon name="plus" :size="14" /> {{ $ar ? 'بند جديد' : 'Add line' }}</button>
         </div>
         <div class="table-wrap">
-            <table class="data">
+            <table class="data lines-table">
                 <thead>
                 <tr>
                     <th style="min-width:180px">{{ $ar ? 'الصنف' : 'Item' }}</th>
@@ -88,7 +88,7 @@
                         $net = round($gross - (float) ($line['discount'] ?? 0), 2);
                     @endphp
                     <tr wire:key="line-{{ $index }}">
-                        <td>
+                        <td data-label="{{ $ar ? 'الصنف' : 'Item' }}">
                             <select class="input" wire:model.live="lines.{{ $index }}.item_id">
                                 <option value="">{{ $ar ? 'بدون صنف' : 'No item' }}</option>
                                 @foreach($items as $item)
@@ -96,12 +96,12 @@
                                 @endforeach
                             </select>
                         </td>
-                        <td><input class="input" wire:model="lines.{{ $index }}.description"></td>
-                        <td><input class="input" type="number" step="0.001" wire:model.live="lines.{{ $index }}.qty"></td>
-                        <td><input class="input" type="number" step="0.01" wire:model.live="lines.{{ $index }}.unit_price"></td>
-                        <td><input class="input" type="number" step="0.01" wire:model.live="lines.{{ $index }}.discount"></td>
-                        <td><input class="input" type="number" step="0.01" wire:model.live="lines.{{ $index }}.tax_rate"></td>
-                        <td class="num strong">{{ money($net, false) }}</td>
+                        <td data-label="{{ $ar ? 'الوصف' : 'Description' }}"><input class="input" wire:model="lines.{{ $index }}.description"></td>
+                        <td data-label="{{ $ar ? 'الكمية' : 'Qty' }}"><input class="input" type="number" step="0.001" wire:model.live="lines.{{ $index }}.qty"></td>
+                        <td data-label="{{ $ar ? 'السعر' : 'Price' }}"><input class="input" type="number" step="0.01" wire:model.live="lines.{{ $index }}.unit_price"></td>
+                        <td data-label="{{ $ar ? 'خصم' : 'Discount' }}"><input class="input" type="number" step="0.01" wire:model.live="lines.{{ $index }}.discount"></td>
+                        <td data-label="{{ $ar ? 'ضريبة %' : 'VAT %' }}"><input class="input" type="number" step="0.01" wire:model.live="lines.{{ $index }}.tax_rate"></td>
+                        <td class="num strong" data-label="{{ $ar ? 'الصافي' : 'Net' }}">{{ money($net, false) }}</td>
                         <td><button class="btn btn-sm btn-danger" wire:click="removeLine({{ $index }})" title="remove">×</button></td>
                     </tr>
                 @endforeach

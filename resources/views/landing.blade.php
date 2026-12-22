@@ -8,7 +8,7 @@
     <meta name="description" content="{{ $ar ? 'نظام محاسبة متكامل: فواتير، مشتريات، خزائن وبنوك، قيود، تقارير مالية، صلاحيات وفروع. عربي وإنجليزي.' : 'Full accounting system: invoices, purchases, cash, journals, financial reports, roles and branches.' }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/app.css?v=7">
+    <link rel="stylesheet" href="/css/app.css?v=9">
     <script>(function(){try{var t=localStorage.getItem('bunyan-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>

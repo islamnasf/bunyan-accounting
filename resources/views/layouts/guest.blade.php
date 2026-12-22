@@ -7,7 +7,7 @@
     <title>{{ __('ui.login') }} · {{ __('ui.product') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/app.css?v=7">
+    <link rel="stylesheet" href="/css/app.css?v=9">
     <script>(function(){try{var t=localStorage.getItem('bunyan-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     @livewireStyles
 </head>
